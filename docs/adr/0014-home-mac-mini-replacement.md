@@ -1,6 +1,6 @@
 # ADR-0014 — Replace the Intel Mac mini with a Mac mini M5 Pro, 64 GB
 
-- **Status:** Proposed (purchase decision by the owner)
+- **Status:** Accepted (owner is buying it, 2026-11-26)
 - **Date:** 2026-11-26
 
 ## Context
@@ -18,7 +18,7 @@
 4. **A third Mac Studio.** Far more capability than home needs, and it eats the hardware budget.
 
 ## Decision
-Option 3, proposed: Mac mini M5 Pro, 64 GB, 1 TB SSD (10 GbE optional; the home switch currently has only 1 GbE ports free). Roughly $2.7–3k list price in the US configurator. Check the EU price. It counts against the €15k hardware budget.
+Option 3: Mac mini M5 Pro, 64 GB, 1 TB SSD (10 GbE optional; the home switch currently has only 1 GbE ports free). Roughly $2.7–3k list price in the US configurator. Check the EU price. It counts against the €15k hardware budget.
 
 ## Justification
 - **Security first.** The machine that holds all admin keys must be on a supported OS for the life of this project.

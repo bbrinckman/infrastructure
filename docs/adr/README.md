@@ -15,6 +15,6 @@
 | [0011](0011-execution-model-and-ssh-certificates.md) | Execution model: Claude Code on an admin workstation, SSH certificates, human approval | Accepted |
 | [0012](0012-repository-structure.md) | Repository structure | Accepted |
 | [0013](0013-secrets-and-password-management.md) | Password manager and secrets handling | Accepted |
-| [0014](0014-home-mac-mini-replacement.md) | Replace the Intel Mac mini with a Mac mini M5 Pro, 64 GB | Proposed |
+| [0014](0014-home-mac-mini-replacement.md) | Replace the Intel Mac mini with a Mac mini M5 Pro, 64 GB | Accepted |
 
 New ADRs use [template.md](template.md).
