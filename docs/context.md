@@ -94,8 +94,8 @@ Unless noted, each VM has interfaces in both VLAN 991 and 1010.
 | 2× BIND | DNS secondaries | Rebuild on new VMs and migrate |
 | Mail gateway (infra) | Proxmox Mail Gateway for infrastructure alerts | Upgrade. Move to the monitoring node. |
 | 2× mail gateway (prod) | Proxmox Mail Gateway production relays | Upgrade |
-| UCS 5.0 — netrik.net | Belgian company. Also serves bolt-consult.com, boltlabz.com. | Upgrade to 5.2 |
-| UCS 5.0 — toplabz.com | Company. Also serves topla.bz, toplabz.kz. | Upgrade to 5.2 |
+| UCS 5.0 — netrik.com | BOLT, the Belgian entity. Also serves bolt-consult.com, boltlabz.com. | Upgrade to 5.2 |
+| UCS 5.0 — toplabz.com | Toplabz, the Austrian and Kazakh entities. Also serves topla.bz, toplabz.kz. External experts, accountants and consultants may have mailboxes or Nextcloud access. | Upgrade to 5.2 |
 | UCS 5.0 — netrik.net (test/monitoring) | Testing and monitoring | Upgrade to 5.2. Move to the monitoring node. |
 | UCS 5.0 — brinckman.me | Family. Half set up. | Upgrade to 5.2 |
 | Mattermost | Company messaging (experiment) | Decide on a solution and roll it out |
@@ -117,7 +117,26 @@ Support status (checked 2026-11-26):
 - Proxmox Mail Gateway 8.2 security support ended in August 2026. 9.1 is current.
 - Proxmox VE 9.2 is current.
 
-## 7. Business automation priorities
+## 7. Cross-cutting answers (2026-11-26)
+| # | Topic | Answer |
+|---|---|---|
+| 1 | Execution | SSH moves from passwords to certificates. Claude executes through Claude Code on an admin workstation. **The owner reviews every command before it runs.** (ADR-0011) |
+| 2 | Priorities | No hard dates. Do things in the right order, but show the benefit of assistants early. Knowledge capture for the business agent starts as early as possible. |
+| 3 | Downtime | Acceptable when planned |
+| 4 | UCS domains | netrik.net = monitoring/test. netrik.com = BOLT (BE). toplabz.com = Toplabz (AT + KZ). brinckman.me = personal. |
+| 5 | Size | About 5.4 TB of mail + Nextcloud data. Roughly 5–25 users per domain. Toplabz has external users (experts, accountants, consultants). |
+| 6 | Directory structure | Keep BOLT, Toplabz and personal as separate domains (ADR-0010) |
+| 7 | Data protection | The contractor agrees to her mailbox history being used. Business data goes to Claude through the **API** (commercial terms). The owner will switch to Claude Max, which includes $100/month of API credits. |
+| 8 | Retention | At least 10 years. In practice, nothing is deleted unless it has to be. |
+| 9 | Repos | Separate repos (ADR-0012) |
+| 10 | CI/CD | GitHub, GitHub Actions |
+| 11 | Secrets | No password manager yet. Wants one (ADR-0013). |
+| 12 | Subscriptions | Paid today: Proxmox VE servers and Proxmox Mail Gateway. Everything else should run without subscriptions unless clearly needed. |
+| 13 | Alerts | To the owner, by email and WhatsApp |
+| 14 | Data loss / downtime | "No data loss, ever." Planned downtime up to a day at the weekend. Proposed interpretation as targets: see `docs/plan.md` §6. |
+| 15 | Colo | Remote hands available. Spare parts on hand. |
+
+## 8. Business automation priorities
 1. Quote-to-order for spare parts and equipment
 2. Accounting processes
 3. Logistics

@@ -10,6 +10,10 @@
 | [0006](0006-ai-platform-in-datacenter.md) | The AI platform runs in the data center | Accepted |
 | [0007](0007-design-for-the-move.md) | Design the phase 1 home install for a seamless move | Accepted |
 | [0008](0008-network-segmentation-ai-and-dmz.md) | Dedicated VLANs for the AI platform and a DMZ | Accepted |
-| [0009](0009-certificates-dns01-own-dns.md) | TLS certificates via ACME DNS-01 on the owner's authoritative DNS | Proposed |
+| [0009](0009-certificates-dns01-own-dns.md) | TLS certificates via ACME DNS-01 on the owner's authoritative DNS | Proposed (to be rewritten in 4.2) |
+| [0010](0010-separate-directory-domains.md) | Keep separate UCS directory domains per organization | Accepted |
+| [0011](0011-execution-model-and-ssh-certificates.md) | Execution model: Claude Code on an admin workstation, SSH certificates, human approval | Accepted |
+| [0012](0012-repository-structure.md) | Repository structure | Proposed |
+| [0013](0013-secrets-and-password-management.md) | Password manager and secrets handling | Proposed |
 
 New ADRs use [template.md](template.md).

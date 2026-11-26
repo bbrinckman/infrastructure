@@ -7,7 +7,12 @@ _v1.0, 2026-11-26. This plan supersedes the six-step architecture list in the RE
 2. **No change without a verified backup and a rollback plan.** Test restores come before the first upgrade.
 3. **Test before production.** Use the monitoring/test node and clones before touching the production cluster.
 4. **Everything as code, every decision as an ADR.** Each step ends with its docs updated, monitoring in place and backups included.
-5. **Two tracks run in parallel.** Track A modernizes the infrastructure. Track B (the AI layer) is loosely coupled and starts early with the Studios at home. Track C (the business application) starts once the platform exists.
+5. **Parallel tracks.**
+   - **Track A** modernizes the infrastructure.
+   - **Track B** (the AI layer) is loosely coupled and starts early with the Studios at home.
+   - **Track K** (knowledge capture for the business agent) starts immediately and needs no infrastructure.
+   - **Track C** (the business application) starts once the platform exists.
+   - Benefits of the assistants are shown early through a pilot (step P.1).
 6. **Ops budget.** About 5 h/month after the build, so prefer fewer, boring, well-maintained components.
 
 ## 2. Gap analysis
@@ -49,6 +54,19 @@ Each step has a goal, an exit criterion, and the decisions taken in that step.
 | **0.3 Backup safety net** | Bareos and OmniOS verified. Test restore of one UCS, one mail store and one Nextcloud. Off-site copy to the home NAS. | Restores proven, off-site copy running | Proxmox Backup Server alongside Bareos? |
 | **0.4 Engineering foundation** | Repo layout, IaC/config tooling, CI pipeline, secrets store, test approach | Tooling ADRs accepted. First pipeline green. | Tool choices (ADRs) |
 | **0.5 Security baseline** | Threat model, MFA policy, admin-only-via-VPN, patch policy, logging approach, agent guardrail principles, and a per-step security gate checklist | `docs/security/` accepted | — |
+
+### Track K — Knowledge capture (starts now; method in `docs/knowledge-capture.md`)
+| Step | Goal | Exit criterion |
+|---|---|---|
+| **K.1 Task catalog** | The owner and the contractor each list their recurring tasks with trigger, frequency and time spent. The contractor also keeps a simple task log for 2 weeks. | Catalog ranked by frequency × time |
+| **K.2 Task walkthroughs** | For the top ~10 tasks: a short voice recording while doing the task for real, plus links to 2–3 real example cases. Claude transcribes it and drafts the task description; the owner of the task corrects it. | Top 10 tasks documented and validated |
+| **K.3 Mailbox and file mining** | After 7.2: read-only export of the two mailboxes and the relevant Nextcloud folders to an encrypted volume on Studio B. Local models classify messages by task type, measure volumes and pick examples. | Each catalogued task has volumes and examples. Uncatalogued tasks found. |
+| **K.4 Process library** | Validated task descriptions in a Nextcloud folder that both the agent and the people can read | Input ready for 9.3 and 10.1 |
+
+### Pilot — early benefit
+| Step | Goal | Exit criterion |
+|---|---|---|
+| **P.1 Local assistant pilot** | After 7.2: a private chat assistant served from Studio A at home for the owner, his wife and the contractor (drafting, summarizing, translation DE/RU/EN), plus the owner's work assistant (9.1). Reachable through a **temporary, documented** firewall exception from VLAN 1 to Studio A. | Used weekly. Feedback collected. The exception is removed when 8.2 goes live. |
 
 ### Phase 1 — Urgent security fixes
 | Step | Goal | Exit criterion | Decisions in step |
@@ -133,11 +151,40 @@ Follow the move checklist in `docs/architecture/01-placement-and-network.md`.
 - ADRs written, docs and inventory updated
 - Rollback plan written before any production change
 
-## 4. Cross-cutting questions — to answer before step 0.1
-See the conversation of 2026-11-26. The answers are recorded in `docs/context.md`.
+## 4. Cross-cutting questions
+Answered on 2026-11-26. The answers are in `docs/context.md` §7.
+
+## 4a. Execution order — first wave
+1. **Now, in parallel:** K.1 (owner and contractor), and the switch to Claude Max when Pro limits bite or the API is first needed (7.4 / K.3).
+2. **0.1:** admin workstation, WireGuard admin, SSH CA and the first host certificates. Vaultwarden comes in with 0.4, but can be pulled forward to hold the CA keys.
+3. **7.1 → 7.2:** commission the Studios at home and start serving models.
+4. **P.1 + 9.1:** pilot assistants and the work assistant. **K.2 → K.3** start.
+5. **Track A:** 0.2 → 0.3 → 0.4 → 0.5 → phase 1 → phase 2 → …
 
 ## 5. Answered along the way
 **Does the monitoring node need its own DNS server?**
 - **Recursive DNS: yes.** It needs a local resolver (for example unbound) so monitoring keeps working when the cluster, and its DNS, are down.
 - **Authoritative DNS: recommended.** Place one of the two new secondaries on it. Today both secondaries run on the cluster, so a cluster outage takes your public DNS down too, and inbound mail starts bouncing for senders whose retries expire.
 - **Optional third secondary off-site**, for example at home on the fixed IP. That would survive a full DC outage.
+
+## 6. Data protection targets (proposed — to confirm)
+"No data loss, ever" in practice means guarding against each way data gets lost:
+
+| Threat | Protection | Resulting loss |
+|---|---|---|
+| Disk or node failure | Ceph replication across nodes (replica count verified in 0.2) | None |
+| Deletion, corruption, ransomware | Frequent snapshots, plus nightly backups to OmniOS, plus an **immutable** off-site copy on the home NAS | Up to the snapshot interval: **≤ 1 h** for files, **≤ 15 min** for mail |
+| Email specifically | Journaling: a copy of every message, inbound and outbound, written to an archive at delivery time | ~None for mail |
+| Full DC loss | Off-site copy at home | Up to the last off-site sync (≤ 24 h) |
+| Retention | Archive and backup retention **≥ 10 years**. Nothing is deleted automatically except snapshot rotation. | — |
+| Restore confidence | Restore test of a sample every quarter | — |
+
+Truly zero loss for files would need synchronous replication to a second site. That isn't feasible over a 50 Mbit home uplink, and a second site isn't in scope. Downtime target: up to a day, planned, at weekends. Unplanned outages are restored within a day.
+
+## 7. Subscriptions
+Everything in the plan runs without new subscriptions, with **one likely exception**: groupware. grommunio Community Edition is free only up to 5 users. BOLT and Toplabz exceed that, so it would cost about €2 per user per month at the Basic tier. Free alternatives (SOGo on the UCS mail stack, mailcow) will be compared on migration effort from Kopano in step 5.3.
+
+Other notes:
+- OnlyOffice Docs Community has a concurrent-editing limit, which is fine at this team size.
+- UCS Core Edition, Keycloak, Nextcloud, PowerDNS, Zabbix, Vaultwarden and Bareos community are free.
+- Claude Max includes $100/month of API credits. They expire monthly.
