@@ -57,6 +57,13 @@ _Last updated: 2026-11-26. Decisions live in `docs/adr/`; this file holds the re
 
 ### Data center (colocation, owned by the business, mostly written off)
 - 5× HP DL380 Gen9, each 2× E5-2690 v3 with 196 GB RAM, no GPU. Proxmox with Ceph: 10 TB HDD, 13 TB SSD. 2× 40 GbE.
+- 1× 1U standalone Proxmox node for testing and for external monitoring of the cluster (the "monitoring node", netrik.net).
+- An OmniOS ZFS storage array for local backups.
+- Network:
+  - 2× EdgeRouter Infinity running BGP to announce VLAN 991, also acting as firewalls
+  - a Nexus switch with 40 GbE interfaces
+  - an EdgeSwitch for 1 GbE backup connectivity and iLO
+- No hardware changes in the DC (other than the Studios in phase 11).
 - A 1.5–2 h drive away. Visited about once a year.
 - Backups: on-site only today.
 
@@ -79,9 +86,36 @@ _Last updated: 2026-11-26. Decisions live in `docs/adr/`; this file holds the re
 | DC | 1010 | 10.10.0.0/16 | VM network |
 
 ## 6. Data-center workloads (as is)
-- Univention, Kopano groupware, Nextcloud, Jitsi, messaging, Odoo Community (barely used).
-- Not maintained for a while. Modernization focuses on software and automation.
-- Kopano and Nextcloud may be replaced, staying self-hosted and open source.
+Unless noted, each VM has interfaces in both VLAN 991 and 1010.
+
+| VM | Role | Intent |
+|---|---|---|
+| Plesk | A few WordPress sites, DNS master, Let's Encrypt (wildcard, copied by scripts) | Sites → static. Move the DNS master and certificates off. Retire. |
+| 2× BIND | DNS secondaries | Rebuild on new VMs and migrate |
+| Mail gateway (infra) | Proxmox Mail Gateway for infrastructure alerts | Upgrade. Move to the monitoring node. |
+| 2× mail gateway (prod) | Proxmox Mail Gateway production relays | Upgrade |
+| UCS 5.0 — netrik.net | Belgian company. Also serves bolt-consult.com, boltlabz.com. | Upgrade to 5.2 |
+| UCS 5.0 — toplabz.com | Company. Also serves topla.bz, toplabz.kz. | Upgrade to 5.2 |
+| UCS 5.0 — netrik.net (test/monitoring) | Testing and monitoring | Upgrade to 5.2. Move to the monitoring node. |
+| UCS 5.0 — brinckman.me | Family. Half set up. | Upgrade to 5.2 |
+| Mattermost | Company messaging (experiment) | Decide on a solution and roll it out |
+| Odoo (dev + prod) | ERP | Replace with a custom app (ADR-0002) |
+| Bareos (VLAN 1010 only) | Backup server | Keep. Verify. |
+| Monitoring (VLANs 101/102/103/1010) | Zabbix, currently not installed | Rebuild on the monitoring node |
+
+UCS apps in use:
+- OpenID Connect Provider (Kopano Konnect). Deprecated; Keycloak is required for UCS 5.2.
+- Kopano groupware. End of life on UCS.
+- z-push (ActiveSync)
+- Nextcloud
+- OnlyOffice
+- Directory services
+- Jitsi Meet
+
+Support status (checked 2026-11-26):
+- UCS 5.0 went end-of-life on 2026-02-05.
+- Proxmox Mail Gateway 8.2 security support ended in August 2026. 9.1 is current.
+- Proxmox VE 9.2 is current.
 
 ## 7. Business automation priorities
 1. Quote-to-order for spare parts and equipment

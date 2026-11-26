@@ -20,15 +20,23 @@ A hybrid AI setup for a household and a small business. It combines local models
 
 Folders for infrastructure-as-code, the platform, agents and apps are added when the matching architecture step is decided. Each one gets an ADR justifying its stack.
 
-## Architecture steps
-| # | Step | Status |
-|---|---|---|
-| 1 | Network zones and hardware placement | Draft: [01-placement-and-network](docs/architecture/01-placement-and-network.md) |
-| 2 | Local AI layer: models, serving, gateway | Next |
-| 3 | Shared platform services: identity, memory, search, orchestration, monitoring, backup | Planned |
-| 4 | Assistants and agents: family, work, study, business, data-center operations | Planned |
-| 5 | Business system modernization: mail and groupware, files, ERP | Planned |
-| 6 | Development workflow: Claude Code, Cursor, local models | Planned |
+## Plan
+The full plan, with its gap analysis and phases, is in [docs/plan.md](docs/plan.md).
+
+| Phase | Scope |
+|---|---|
+| 0 | Foundation: execution model, inventory, backups, engineering tooling, security baseline |
+| 1 | Urgent security fixes: mail gateways, Proxmox, exposure reduction |
+| 2 | Network segmentation ([architecture 01](docs/architecture/01-placement-and-network.md)) |
+| 3 | Monitoring node and observability |
+| 4 | DNS, certificates, DMZ edge |
+| 5 | Identity and collaboration: Keycloak, groupware, UCS 5.2, messaging |
+| 6 | Websites: WordPress → static |
+| 7 | AI layer on the Studios (parallel track) |
+| 8 | Shared AI platform services |
+| 9 | Assistants and agents |
+| 10 | Business application (replaces Odoo) |
+| 11 | Studios move to the data center |
 
 ## Ground rules
 - **No corporate (employer) data in this repo, ever.** The repo is reachable from the work laptop, and only non-confidential material goes in it.
