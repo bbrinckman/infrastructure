@@ -1,0 +1,15 @@
+# Architecture Decision Records
+
+| ADR | Title | Status |
+|---|---|---|
+| [0001](0001-legal-drafting-via-claude.md) | Legal and contract drafting goes to Claude, not to new hardware | Proposed |
+| [0002](0002-business-system-custom-core.md) | Business system: custom core, integrate the commodity parts | Proposed |
+| [0003](0003-studio-roles-and-placement.md) | Mac Studio roles and placement | Accepted |
+| [0004](0004-shared-inference-separate-data.md) | Work and home share inference compute and keep data separate | Accepted |
+| [0005](0005-work-assistant-on-laptop.md) | The work assistant runs on the managed work laptop (Hermes Agent) | Accepted |
+| [0006](0006-ai-platform-in-datacenter.md) | The AI platform runs in the data center | Accepted |
+| [0007](0007-design-for-the-move.md) | Design the phase 1 home install for a seamless move | Accepted |
+| [0008](0008-network-segmentation-ai-and-dmz.md) | Dedicated VLANs for the AI platform and a DMZ | Accepted |
+| [0009](0009-certificates-dns01-own-dns.md) | TLS certificates via ACME DNS-01 on the owner's authoritative DNS | Proposed |
+
+New ADRs use [template.md](template.md).
