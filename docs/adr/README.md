@@ -13,7 +13,7 @@
 | [0009](0009-certificates-dns01-own-dns.md) | TLS certificates via ACME DNS-01 on the owner's authoritative DNS | Proposed (to be rewritten in 4.2) |
 | [0010](0010-separate-directory-domains.md) | Keep separate UCS directory domains per organization | Accepted |
 | [0011](0011-execution-model-and-ssh-certificates.md) | Execution model: Claude Code on an admin workstation, SSH certificates, human approval | Accepted |
-| [0012](0012-repository-structure.md) | Repository structure | Proposed |
-| [0013](0013-secrets-and-password-management.md) | Password manager and secrets handling | Proposed |
+| [0012](0012-repository-structure.md) | Repository structure | Accepted |
+| [0013](0013-secrets-and-password-management.md) | Password manager and secrets handling | Accepted |
 
 New ADRs use [template.md](template.md).

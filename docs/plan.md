@@ -167,7 +167,7 @@ Answered on 2026-11-26. The answers are in `docs/context.md` §7.
 - **Authoritative DNS: recommended.** Place one of the two new secondaries on it. Today both secondaries run on the cluster, so a cluster outage takes your public DNS down too, and inbound mail starts bouncing for senders whose retries expire.
 - **Optional third secondary off-site**, for example at home on the fixed IP. That would survive a full DC outage.
 
-## 6. Data protection targets (proposed — to confirm)
+## 6. Data protection targets (accepted 2026-11-26)
 "No data loss, ever" in practice means guarding against each way data gets lost:
 
 | Threat | Protection | Resulting loss |

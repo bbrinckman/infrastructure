@@ -124,7 +124,7 @@ Support status (checked 2026-11-26):
 | 2 | Priorities | No hard dates. Do things in the right order, but show the benefit of assistants early. Knowledge capture for the business agent starts as early as possible. |
 | 3 | Downtime | Acceptable when planned |
 | 4 | UCS domains | netrik.net = monitoring/test. netrik.com = BOLT (BE). toplabz.com = Toplabz (AT + KZ). brinckman.me = personal. |
-| 5 | Size | About 5.4 TB of mail + Nextcloud data. Roughly 5–25 users per domain. Toplabz has external users (experts, accountants, consultants). |
+| 5 | Size | About 5.4 TB of mail + Nextcloud data. 5–25 users per domain. Toplabz has external users (experts, accountants, consultants). |
 | 6 | Directory structure | Keep BOLT, Toplabz and personal as separate domains (ADR-0010) |
 | 7 | Data protection | The contractor agrees to her mailbox history being used. Business data goes to Claude through the **API** (commercial terms). The owner will switch to Claude Max, which includes $100/month of API credits. |
 | 8 | Retention | At least 10 years. In practice, nothing is deleted unless it has to be. |
@@ -133,7 +133,7 @@ Support status (checked 2026-11-26):
 | 11 | Secrets | No password manager yet. Wants one (ADR-0013). |
 | 12 | Subscriptions | Paid today: Proxmox VE servers and Proxmox Mail Gateway. Everything else should run without subscriptions unless clearly needed. |
 | 13 | Alerts | To the owner, by email and WhatsApp |
-| 14 | Data loss / downtime | "No data loss, ever." Planned downtime up to a day at the weekend. Proposed interpretation as targets: see `docs/plan.md` §6. |
+| 14 | Data loss / downtime | "No data loss, ever." Planned downtime up to a day at the weekend. Accepted targets in `docs/plan.md` §6. |
 | 15 | Colo | Remote hands available. Spare parts on hand. |
 
 ## 8. Business automation priorities

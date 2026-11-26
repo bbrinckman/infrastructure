@@ -1,6 +1,6 @@
 # ADR-0013 — Password manager and secrets handling
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-11-26
 
 ## Context
