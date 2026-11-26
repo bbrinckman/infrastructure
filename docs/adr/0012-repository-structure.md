@@ -16,7 +16,7 @@ Option 3:
 
 | Repo | Contents | Deploys to |
 |---|---|---|
-| `local-ai` (this repo: the hub) | Plan, architecture, ADRs, inventory, security, runbooks. Infrastructure as code (Proxmox, VMs, network config, DNS zones, monitoring, backups, Studio host config). | DC, home network, Studios (OS level) |
+| `infrastructure` (this repo: the hub; formerly `local-ai`) | Plan, architecture, ADRs, inventory, security, runbooks. Infrastructure as code (Proxmox, VMs, network config, DNS zones, monitoring, backups, Studio host config). | DC, home network, Studios (OS level) |
 | `ai-platform` | LLM gateway config, model serving config, agent runtime, memory and home-context services, MCP tools, assistant definitions (family, work, business, ops), evaluation harness | VLAN 1020 VMs, Studios (serving layer) |
 | `business-app` | Custom application replacing Odoo: quote-to-order, accounting exports, logistics | Business VLAN (1010) |
 | `websites` (existing) | All static sites, one folder per site, a shared theme, one deploy job per site | DMZ |

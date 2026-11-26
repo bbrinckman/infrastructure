@@ -1,4 +1,4 @@
-# local-ai
+# infrastructure
 
 A hybrid AI setup for a household and a small business. It combines local models on two Mac Studios with cloud AI (Claude for home and business, Codex for work), and a self-hosted platform on a Proxmox/Ceph cluster.
 
