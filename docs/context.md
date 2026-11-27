@@ -18,7 +18,7 @@ Friendly names are chosen by their users later. The technical IDs below are what
 | `assistant-elena` | Bart's wife | Personal assistant |
 | `assistant-son` | Son | Study assistant: plans, explains, practises; never does his work |
 | `agent-business` | The business | Takes over most of the contractor's tasks: quotes, orders, admin, logistics |
-| `agent-expert` | The business | Technical expert, built from the subject matter experts' mail and documents |
+| `agent-expert` | The business, used mainly by the owner's wife | Technical expert, built from the subject matter experts' mail and documents. Many experts, all expected to consent; a large legacy archive. |
 | `agent-ops` | Bart | Infrastructure operations (monitoring, patching, changes via pull request) |
 
 Naming guidance: agents shouldn't carry a real person's name, such as the contractor's. Anything the agents send to customers or suppliers must be identifiable as AI-assisted.
