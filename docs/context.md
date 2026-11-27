@@ -51,7 +51,7 @@ _Last updated: 2026-11-26. Decisions live in `docs/adr/`; this file holds the re
 ## 4. Hardware
 ### Home
 - 2× Mac Studio M5 Max, 128 GB. New, dedicated to this project.
-- MacBook Air M4, 16 GB (wife). Mac mini 2019, Intel (Bart). iMac 2021 (son). Work MacBook Pro M3 Pro, 18 GB (managed).
+- MacBook Air M4, 16 GB (wife). Mac mini M5 Pro, 64 GB (Bart; ordered, replaces the Intel Mac mini, ADR-0014). MacBook Pro M5 Pro (15-core CPU, 16-core GPU), 48 GB (son; ordered, replaces the 2021 iMac). Work MacBook Pro M3 Pro, 18 GB (managed).
 - Rack with a NAS. The switch only has 1 GbE ports free.
 - A refresh of the client machines is possible within the hardware budget.
 
