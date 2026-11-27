@@ -132,9 +132,9 @@ Until phase 5 is done, the UCS 5.0 systems remain end-of-life. Step 1.3 limits t
 |---|---|---|
 | **9.1 Work assistant** | Hermes on the work laptop (ADR-0005). Can start right after 7.2 and 2.2. | Daily mail and calendar triage working |
 | **9.2 Family assistants** | Bart, wife, son (study mode: explains and practises, doesn't do the work). Private memory plus shared family context. | Each person uses it weekly |
-| **9.3 Business agent** | Document Natalia's processes with her. Shadow mode (drafts only), then approve-each, then graduated autonomy. Metrics. | Agreed share of quote-to-order handled by the agent |
+| **9.3 Business agent** | Document Natalia's processes with her. Shadow mode (drafts only), then approve-each, then graduated autonomy. Metrics. | Agreed share of quote-to-order handled by the agent. Every proposal carries a confidence level and caveats (context §2a). |
 | **9.4 Ops agent** | Monitoring triage, patching proposals, DNS/infra changes as pull requests that need approval | Routine operations within 5 h/month |
-| **9.5 Technical expert agent** | Answers technical questions (lab equipment, automation, materials) from the expert corpus. Always cites its sources, says when it's unsure, and hands off to a human expert. Used mainly by the owner's wife, plus the business agent; not customer-facing. Citations show the date and source, so old answers are visible as old. Hard questions route to Claude (business data allowed, ADR-0001 logic). | Scores well on the K.5 evaluation set. Escalates correctly when unsure. |
+| **9.5 Technical expert agent** | Answers technical questions (lab equipment, automation, materials) from the expert corpus. Always cites its sources, says when it's unsure, and hands off to a human expert. Used mainly by the owner's wife, plus the business agent; not customer-facing. Citations show the date and source, so old answers are visible as old. Hard questions route to Claude (business data allowed, ADR-0001 logic). | Scores well on the K.5 evaluation set. Confidence levels are calibrated: "high" answers are right in the large majority of evaluation cases. Escalates correctly when unsure. |
 
 ### Phase 10 — Business application (Track C, replaces Odoo; ADR-0002)
 | Step | Goal | Exit criterion |

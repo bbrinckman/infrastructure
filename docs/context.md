@@ -23,6 +23,12 @@ Friendly names are chosen by their users later. The technical IDs below are what
 
 Naming guidance: agents shouldn't carry a real person's name, such as the contractor's. Anything the agents send to customers or suppliers must be identifiable as AI-assisted.
 
+**Answer requirement for `agent-business` and `agent-expert`** (owner, 2026-11-27): every piece of advice comes with
+- a **confidence level** (high / medium / low) and the reason for it, and
+- **caveats**: assumptions made, missing information, old or conflicting sources, and anything that needs a human check.
+
+Confidence is derived from evidence: how many sources there are, how recent they are and whether they agree, and whether the answer comes from documents or from the model's general knowledge. It is not just the model's own feeling, and it is calibrated against the evaluation sets. Low confidence means the question is handed to a human expert.
+
 ## 2. People & roles
 | Person | Context | Needs |
 |---|---|---|
