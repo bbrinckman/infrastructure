@@ -16,5 +16,6 @@
 | [0012](0012-repository-structure.md) | Repository structure | Accepted |
 | [0013](0013-secrets-and-password-management.md) | Password manager and secrets handling | Accepted |
 | [0014](0014-home-mac-mini-replacement.md) | Replace the Intel Mac mini with a Mac mini M5 Pro, 64 GB | Accepted |
+| [0015](0015-remote-access-vpn-openvpn.md) | Remote-access VPN: OpenVPN at both sites | Accepted |
 
 New ADRs use [template.md](template.md).

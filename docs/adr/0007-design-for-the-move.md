@@ -11,7 +11,7 @@ The Studios start at home and move to the data center later (ADR-0003). The move
 2. **Names, not IPs.** Clients use DNS names (`studio-a`, `studio-b`, `llm`) under one AI subdomain. The names are published in the owner's **public** authoritative DNS, pointing to private IPs, so the corporate laptop resolves them whatever DNS it uses. Certificates come from Let's Encrypt (ADR-0009), which the corporate laptop trusts without installing a private CA.
 3. **Gateway for platform agents.** Platform agents call an LLM gateway on VLAN 1020, never the Studios directly. The move only changes the gateway's backend settings. The gateway product is chosen in step 2.
 4. **Work bypasses the gateway.** The laptop calls `studio-a` directly, and Hermes falls back to Codex itself. Work data never touches a component that has routes to non-corporate cloud.
-5. **The laptop's configuration is identical in both phases:** the same routes (`10.21.0.0/24` and `10.20.0.0/24` via 192.168.4.1), names and WireGuard profile.
+5. **The laptop's configuration is identical in both phases:** the same routes (`10.21.0.0/24` and `10.20.0.0/24` via 192.168.4.1), names and VPN profile.
 6. **Route-based IPsec (VTI)** between the UDM Pro and the EdgeRouter Infinity, which both support it. The move then means changing routes, not renegotiating policy selectors.
 
 ## Justification

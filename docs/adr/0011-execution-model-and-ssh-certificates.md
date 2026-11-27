@@ -16,7 +16,7 @@
 ## Decision
 Option 2.
 - **Admin workstation:** a personal machine, never the work laptop. It runs Claude Code with this repo cloned. Command execution always prompts for approval; there is no auto-approve for shell commands that touch infrastructure.
-- **Access path:** over the admin WireGuard (192.168.15.0/24) only.
+- **Access path:** over the admin VPN (192.168.15.0/24, OpenVPN per ADR-0015) only.
 - **SSH certificates:** an OpenSSH user CA, created with `ssh-keygen`.
   - Servers trust it through `TrustedUserCAKeys`.
   - User certificates are short-lived (days) and carry principals (for example `admin`).

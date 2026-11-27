@@ -4,7 +4,7 @@ Read `README.md` first, then `docs/context.md`, then the relevant file in `docs/
 
 ## Hard rules
 1. **Never add employer or corporate data.** This includes M365 content, work email, work code and names of internal work systems. The repo is personal and non-confidential. Work product code lives in the work GitHub and is written with Codex only.
-2. **Never commit secrets.** That covers API keys, passwords, TSIG keys, WireGuard private keys, tokens and certificates' private keys. Use `.env` files (git-ignored) or the secrets store chosen in step 3. If you find a secret in the tree, stop and tell the user.
+2. **Never commit secrets.** That covers API keys, passwords, TSIG keys, VPN keys and certificates, tokens and certificates' private keys. Use `.env` files (git-ignored) or the secrets store chosen in step 3. If you find a secret in the tree, stop and tell the user.
 3. **No personal or customer data.** No family members' messages, memory contents, customer records or email archives, not even as test fixtures. Use synthetic data.
 4. **Work data never gets a route to non-corporate cloud AI.** When you touch the gateway, agent or network config, keep work traffic away from any path to Claude, OpenRouter, Nous Portal or other non-corporate clouds (ADR-0004, ADR-0007).
 5. **Network changes follow `docs/architecture/01-placement-and-network.md`.** Default deny. Any new flow gets added to its allowed-flows table in the same change.

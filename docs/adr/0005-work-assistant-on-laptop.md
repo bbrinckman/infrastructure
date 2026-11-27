@@ -5,7 +5,7 @@
 
 ## Context
 - The employer's M365 can't be reached from devices it doesn't manage, so an always-on agent on a Studio can't reach work mail or calendar.
-- The work laptop is managed and allows: an open-source agent (Hermes), a VPN client (WireGuard), and a dual-homed wired connection to home.
+- The work laptop is managed and allows: an open-source agent (Hermes), a VPN client (OpenVPN, ADR-0015), and a dual-homed wired connection to home.
 
 ## Options considered
 1. **Agent on a Studio.** Always on, but blocked by the employer's sign-in rules for M365.

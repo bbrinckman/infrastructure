@@ -6,7 +6,7 @@
 ## Context
 - No password manager is in use.
 - People need one: the owner, his wife, his son, and the business team, with shared collections for the business and the family.
-- Machines need secrets too: TSIG keys, API keys, WireGuard keys, database passwords, the SSH CA key backup.
+- Machines need secrets too: TSIG keys, API keys, VPN keys and certificates, database passwords, the SSH CA key backup.
 - Preferences: self-hosted, no extra subscriptions, low operations load.
 - Keycloak will provide SSO (step 5.2).
 

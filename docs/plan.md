@@ -49,7 +49,7 @@ Each step has a goal, an exit criterion, and the decisions taken in that step.
 ### Phase 0 — Foundation
 | Step | Goal | Exit criterion | Decisions in step |
 |---|---|---|---|
-| **0.1 Execution model and access** | Agree how work is executed. Set up an admin workstation, WireGuard admin access and SSH keys. | You can reach every system from the admin workstation over VPN | Admin machine, jump host |
+| **0.1 Execution model and access** | Agree how work is executed. Set up an admin workstation, admin VPN (OpenVPN) and SSH keys. | You can reach every system from the admin workstation over VPN | Admin machine, jump host |
 | **0.2 Inventory** | Document every system: OS/app versions, interfaces, resources, exposure, cluster and Ceph versions, capacity, firmware | `docs/inventory/` complete | — |
 | **0.3 Backup safety net** | Bareos and OmniOS verified. Test restore of one UCS, one mail store and one Nextcloud. Off-site copy to the home NAS. | Restores proven, off-site copy running | Proxmox Backup Server alongside Bareos? |
 | **0.4 Engineering foundation** | Repo layout, IaC/config tooling, CI pipeline, secrets store, test approach | Tooling ADRs accepted. First pipeline green. | Tool choices (ADRs) |
@@ -82,7 +82,7 @@ Until phase 5 is done, the UCS 5.0 systems remain end-of-life. Step 1.3 limits t
 | Step | Goal | Exit criterion |
 |---|---|---|
 | **2.1 DC network** | VLANs 1020 and 1030 on the Nexus switch and both EdgeRouters. Default deny between zones. Route-based IPsec. BGP/redundancy preserved. | Firewall rules match the architecture doc |
-| **2.2 Home network** | VLANs 4 and 1021 and WireGuard (admin and work) on the UDM Pro | Work laptop reaches only the allowed endpoints |
+| **2.2 Home network** | VLANs 4 and 1021 and OpenVPN (admin and work profiles) on the UDM Pro | Work laptop reaches only the allowed endpoints |
 
 ### Phase 3 — Monitoring node and observability
 | Step | Goal | Exit criterion | Decisions in step |
@@ -158,7 +158,7 @@ Answered on 2026-11-26. The answers are in `docs/context.md` §7.
 
 ## 4a. Execution order — first wave
 1. **Now, in parallel:** K.1 (owner and contractor), and the switch to Claude Max when Pro limits bite or the API is first needed (7.4 / K.3).
-2. **0.1:** admin workstation, WireGuard admin, SSH CA and the first host certificates. Vaultwarden comes in with 0.4, but can be pulled forward to hold the CA keys.
+2. **0.1:** admin workstation, admin VPN (OpenVPN), SSH CA and the first host certificates. Vaultwarden comes in with 0.4, but can be pulled forward to hold the CA keys.
 3. **7.1 → 7.2:** commission the Studios at home and start serving models.
 4. **P.1 + 9.1:** pilot assistants and the work assistant. **K.2 → K.3** start.
 5. **Track A:** 0.2 → 0.3 → 0.4 → 0.5 → phase 1 → phase 2 → …

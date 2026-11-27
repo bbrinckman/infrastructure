@@ -6,7 +6,7 @@ _Draft v0.4, 2026-11-26. Decisions: ADR-0003 to ADR-0009._
 - **Studios.** Studio A handles interactive work, Studio B background work (ADR-0003). They start in the home rack (phase 1) and move to the data center later (phase 2), keeping the same subnet and names (ADR-0007).
 - **AI platform.** Agents, memory, gateway and embeddings run as VMs in the data center on VLAN 1020 (ADR-0006, ADR-0008).
 - **DMZ.** VLAN 1030 is the only internet-facing zone (ADR-0008).
-- **Work laptop.** It reaches Studio A through the work bridge (VLAN 4) or WireGuard, with the same configuration in both phases (ADR-0005, ADR-0007).
+- **Work laptop.** It reaches Studio A through the work bridge (VLAN 4) or the OpenVPN work profile, with the same configuration in both phases (ADR-0005, ADR-0007).
 
 ## Addressing
 ### Home (UDM Pro)
@@ -17,8 +17,8 @@ _Draft v0.4, 2026-11-26. Decisions: ADR-0003 to ADR-0009._
 | 3 | 192.168.3.0/24 | Work Wi-Fi | untouched | untouched |
 | **4** | **192.168.4.0/24** | **Work bridge (new)** | One access port. DHCP **without a default gateway**, with routes `10.21.0.0/24` and `10.20.0.0/24` via 192.168.4.1 (option 121 if the UDM Pro supports it, otherwise set on the laptop). | unchanged |
 | **1021** | **10.21.0.0/24** | **AI inference (new, temporary)** | Gateway `.1`, Studio A `.11`, Studio B `.12`. 1 GbE ports. | Removed at home |
-| — | 192.168.14.0/24 | WireGuard: work laptop | Split tunnel, allowed IPs `10.21.0.0/24` and `10.20.0.0/24` | unchanged |
-| — | 192.168.15.0/24 | WireGuard: admin | Management on both sites | unchanged |
+| — | 192.168.14.0/24 | OpenVPN (UDM Pro): work laptop | Split tunnel, allowed IPs `10.21.0.0/24` and `10.20.0.0/24` | unchanged |
+| — | 192.168.15.0/24 | OpenVPN (UDM Pro): admin | Management on both sites | unchanged |
 
 Laptop route fallback, if the UDM Pro can't push option 121 (needs admin rights):
 `networksetup -setadditionalroutes "<wired adapter>" 10.21.0.0 255.255.255.0 192.168.4.1 10.20.0.0 255.255.255.0 192.168.4.1`
@@ -75,8 +75,8 @@ Filtering happens in the firewall rules above, not in the tunnel selectors.
 
 ## Remote access
 - **Family:** WhatsApp and the web app through the DMZ with SSO and MFA. No VPN.
-- **Admin:** WireGuard on the UDM Pro.
-- **Work laptop travelling:** its own WireGuard subnet with work-bridge rules.
+- **Admin:** OpenVPN on the UDM Pro, and the existing OpenVPN on the EdgeRouters as a second entry (ADR-0015).
+- **Work laptop travelling:** its own OpenVPN profile and subnet with work-bridge rules.
 - **Resilience:** optional 4G/5G backup WAN on the UDM Pro.
 
 ## Move checklist (phase 2)
