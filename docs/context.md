@@ -9,6 +9,20 @@ _Last updated: 2026-11-26. Decisions live in `docs/adr/`; this file holds the re
 - Software that automates the business's processes, including an agent that takes over most of the full-time contractor's role.
 - Study support for the son: planning, explanations, exercises. It must not do his work.
 
+## 2a. Planned assistants and agents
+Friendly names are chosen by their users later. The technical IDs below are what the repos use.
+
+| ID | Serves | Role |
+|---|---|---|
+| `assistant-bart` | Bart | Personal assistant. Its work side runs as Hermes on the work laptop (ADR-0005). |
+| `assistant-elena` | Bart's wife | Personal assistant |
+| `assistant-son` | Son | Study assistant: plans, explains, practises; never does his work |
+| `agent-business` | The business | Takes over most of the contractor's tasks: quotes, orders, admin, logistics |
+| `agent-expert` | The business | Technical expert, built from the subject matter experts' mail and documents |
+| `agent-ops` | Bart | Infrastructure operations (monitoring, patching, changes via pull request) |
+
+Naming guidance: agents shouldn't carry a real person's name, such as the contractor's. Anything the agents send to customers or suppliers must be identifiable as AI-assisted.
+
 ## 2. People & roles
 | Person | Context | Needs |
 |---|---|---|

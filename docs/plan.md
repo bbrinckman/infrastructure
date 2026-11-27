@@ -62,6 +62,7 @@ Each step has a goal, an exit criterion, and the decisions taken in that step.
 | **K.2 Task walkthroughs** | For the top ~10 tasks: a short voice recording while doing the task for real, plus links to 2–3 real example cases. Claude transcribes it and drafts the task description; the owner of the task corrects it. | Top 10 tasks documented and validated |
 | **K.3 Mailbox and file mining** | After 7.2: read-only export of the two mailboxes and the relevant Nextcloud folders to an encrypted volume on Studio B. Local models classify messages by task type, measure volumes and pick examples. | Each catalogued task has volumes and examples. Uncatalogued tasks found. |
 | **K.4 Process library** | Validated task descriptions in a Nextcloud folder that both the agent and the people can read | Input ready for 9.3 and 10.1 |
+| **K.5 Expert knowledge** | Collect the subject matter experts' email threads and documents (datasheets, designs, proposals, reports). Get each expert's consent for their correspondence to be used. Index locally (after 7.2). Build a set of real technical questions with known good answers for evaluation. | Corpus indexed. Evaluation set ready for 9.5. |
 
 ### Pilot — early benefit
 | Step | Goal | Exit criterion |
@@ -133,6 +134,7 @@ Until phase 5 is done, the UCS 5.0 systems remain end-of-life. Step 1.3 limits t
 | **9.2 Family assistants** | Bart, wife, son (study mode: explains and practises, doesn't do the work). Private memory plus shared family context. | Each person uses it weekly |
 | **9.3 Business agent** | Document Natalia's processes with her. Shadow mode (drafts only), then approve-each, then graduated autonomy. Metrics. | Agreed share of quote-to-order handled by the agent |
 | **9.4 Ops agent** | Monitoring triage, patching proposals, DNS/infra changes as pull requests that need approval | Routine operations within 5 h/month |
+| **9.5 Technical expert agent** | Answers technical questions (lab equipment, automation, materials) from the expert corpus. Always cites its sources, says when it's unsure, and hands off to a human expert. Internal use first (the owner, the business agent). Hard questions route to Claude (business data allowed, ADR-0001 logic). | Scores well on the K.5 evaluation set. Escalates correctly when unsure. |
 
 ### Phase 10 — Business application (Track C, replaces Odoo; ADR-0002)
 | Step | Goal | Exit criterion |
