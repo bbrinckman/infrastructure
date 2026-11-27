@@ -15,10 +15,10 @@ Friendly names are chosen by their users later. The technical IDs below are what
 | ID | Serves | Role |
 |---|---|---|
 | `assistant-bart` | Bart | Personal assistant. Its work side runs as Hermes on the work laptop (ADR-0005). |
-| `assistant-elena` | Bart's wife | Personal assistant |
-| `assistant-son` | Son | Study assistant: plans, explains, practises; never does his work |
+| `assistant-elena` | Elena (Bart's wife) | Personal assistant |
+| `assistant-tim` | Tim (son) | Study assistant: plans, explains, practises; never does his work |
 | `agent-business` | The business | Takes over most of the contractor's tasks: quotes, orders, admin, logistics |
-| `agent-expert` | The business, used mainly by the owner's wife | Technical expert, built from the subject matter experts' mail and documents. Many experts, all expected to consent; a large legacy archive. |
+| `agent-expert` | The business, used mainly by Elena | Technical expert, built from the subject matter experts' mail and documents. Many experts, all expected to consent; a large legacy archive. |
 | `agent-ops` | Bart | Infrastructure operations (monitoring, patching, changes via pull request) |
 
 Naming guidance: agents shouldn't carry a real person's name, such as the contractor's. Anything the agents send to customers or suppliers must be identifiable as AI-assisted.
@@ -33,8 +33,8 @@ Confidence is derived from evidence: how many sources there are, how recent they
 | Person | Context | Needs |
 |---|---|---|
 | Bart | Works from home for an employer (work VLAN). Runs the IT for his wife's business. | Assistant across work and home (calendar, email, messaging, admin). Data-center operations and modernization. Software development. |
-| Wife | Runs a small company that sells laboratory equipment and builds automated labs for material science. Works from home. | Personal assistant. A business agent. Process automation. Drafting legal documents and contracts. |
-| Son | Last year of secondary school (demanding school), science/maths track, in English and Dutch. Heading for maths, physics or electrical engineering. | Planning, explanations, exercises. Carries on into university. |
+| Elena (wife) | Runs a small company that sells laboratory equipment and builds automated labs for material science. Works from home. | Personal assistant. A business agent. Process automation. Drafting legal documents and contracts. |
+| Tim (son) | Last year of secondary school (demanding school), science/maths track, in English and Dutch. Heading for maths, physics or electrical engineering. | Planning, explanations, exercises. Carries on into university. |
 | Contractor (full-time) | Handles quotes, orders and sales, administration, and logistics. Will move to an as-needed role. Can help document her processes. | Her work is the scope of the business agent. |
 | Subject matter experts | Paid hourly as needed | — |
 | Accountants | One per entity (BE, AT, KZ) | BE through Billit. AT and KZ through a Nextcloud share. |
